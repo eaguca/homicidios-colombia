@@ -1,14 +1,15 @@
-# Caracterización de los homicidios en Colombia (noviembre 2025 - octubre 2026)
+# Caracterización de los homicidios en Colombia (noviembre 2025 – octubre 2026)
 
-Análisis de los homicidios registrados en Colombia entre el 1 de noviembre de 2025 y el 31 de octubre de 2026 con datos públicos del Ministerio de Defensa Nacional (MinDefensa). Responde dónde y cuándo ocurrieron, cómo cambiaron frente al periodo anterior y cómo se distribuyen por zona, sexo, arma y modalidad presunta.
+Análisis de los homicidios registrados en Colombia entre el 1 de noviembre de 2025 y el 31 de octubre de 2026 con datos públicos del Ministerio de Defensa Nacional (MinDefensa). El tablero responde dónde y cuándo ocurrieron, cómo cambiaron frente al periodo anterior y cómo se distribuyen por zona, sexo, arma y modalidad presunta.
 
-Equipo E1 · Análisis de Datos Básico (Capa 2) · EstudIA 2026
+Equipo E1 · Análisis de Datos Básico (Capa 2) · EstudIA 2026  
+Coordinación del proyecto: Esteban Agudelo
 
 ## Resultado principal
 
 Entre noviembre de 2025 y octubre de 2026 se registraron **13.994 víctimas** de homicidio en **13.879 hechos** en Colombia. Frente al mismo periodo del año anterior (14.004 víctimas en 13.922 hechos), la cifra nacional bajó 10 víctimas (−0,07 %). El cambio se concentra en la zona rural, que subió 2,54 %, mientras la urbana bajó 1,42 %.
 
-| Indicador | Nov 2024 - Oct 2025 | Nov 2025 - Oct 2026 | Variación |
+| Indicador | Nov 2024 – Oct 2025 | Nov 2025 – Oct 2026 | Variación |
 |---|---:|---:|---:|
 | Víctimas | 14.004 | 13.994 | −10 (−0,07 %) |
 | Zona urbana | 9.239 | 9.108 | −131 (−1,42 %) |
@@ -30,12 +31,12 @@ Cifras calculadas sobre la base limpia (`datos/limpios/HOMICIDIOS_limpio.csv`), 
 - **Fuente:** Ministerio de Defensa Nacional (MinDefensa), conjunto de datos [HOMICIDIO](https://www.datos.gov.co/Seguridad-y-Defensa/HOMICIDIO/m8fd-ahd9/about_data) en datos.gov.co.
 - **Descarga:** 23 de noviembre de 2026, con filtro del 1 de noviembre de 2024 al 31 de octubre de 2026: **27.801 filas** (`datos/originales/HOMICIDIO_20261123.csv`, sin modificar).
 - **Qué es una fila:** un hecho; cada hecho tiene al menos una víctima. El número de víctimas es la suma de `CANTIDAD`, no el número de filas.
-- **Periodo de análisis:** 1 de noviembre de 2025 - 31 de octubre de 2026. El periodo anterior (1 de noviembre de 2024 - 31 de octubre de 2025) se usa para la variación.
+- **Periodo de análisis:** 1 de noviembre de 2025 – 31 de octubre de 2026. El periodo anterior (1 de noviembre de 2024 – 31 de octubre de 2025) se usa para la variación.
 - **Diccionario de columnas:** [`diccionario.md`](diccionario.md).
 
 ## Limpieza y calidad de los datos
 
-La base limpia conserva las **27.801 filas** originales: no se eliminó ninguna. Las filas idénticas a otra se conservan porque la fuente no tiene un identificador único del hecho y dos filas con los mismos atributos pueden ser hechos distintos; hay **4.276 filas idénticas a otra** (15,4 %), documentadas como límite. La vista de análisis (nov 2025 - oct 2026) tiene 13.879 hechos y 13.994 víctimas; la del periodo anterior, 13.922 hechos y 14.004 víctimas.
+La base limpia conserva las **27.801 filas** originales: no se eliminó ninguna. Las filas idénticas a otra se conservan porque la fuente no tiene un identificador único del hecho y dos filas con los mismos atributos pueden ser hechos distintos. Hay **4.276 filas idénticas a otra** (15,4 %), documentadas como límite. La vista de análisis (nov 2025 – oct 2026) tiene 13.879 hechos y 13.994 víctimas; la del periodo anterior, 13.922 hechos y 14.004 víctimas.
 
 - Se convirtieron las fechas a formato AAAA-MM-DD, los códigos a número y se estandarizó la escritura de una categoría de modalidad (412 filas). No hay fechas imposibles, códigos no numéricos ni campos vacíos; 0 filas enviadas a revisión.
 - Controles con SQL: los 12 meses están completos en ambos periodos; los filtros por `MUNICIPIO` y por `COD_MUNI` coinciden; los grupos por zona suman el total.
@@ -71,7 +72,7 @@ El indicador principal cuenta víctimas, no filas: en el periodo de estudio 71 h
 
 1. Parte de `datos/originales/HOMICIDIO_20261123.csv`; ese archivo no se modifica.
 2. Ejecuta los cuadernos de `notebooks/` en orden (se corrieron en Google Colab; usan pandas y DuckDB para SQL). `02_limpieza.ipynb` normaliza formatos y genera la base limpia sin quitar filas.
-3. Para recalcular las cifras: filtra la base limpia entre el 1/11/2025 y el 31/10/2026 y suma `CANTIDAD`; repite con el periodo anterior para la variación.
+3. Para recalcular las cifras, filtra la base limpia entre el 1/11/2025 y el 31/10/2026 y suma `CANTIDAD`; repite con el periodo anterior para la variación.
 4. Abre `tablero/tablero_homicidios_v2.pbix` en Power BI Desktop.
 
 ---
